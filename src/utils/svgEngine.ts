@@ -416,10 +416,17 @@ export function translateNodeBy(node: SvgNode, dx: number, dy: number): SvgNode 
 export function normalizeHex(color?: string): string | null {
   if (!color) return null;
   const trimmed = color.trim().toLowerCase();
-  if (!trimmed.startsWith('#')) return null;
   if (/^#[0-9a-f]{6}$/.test(trimmed)) return trimmed;
   if (/^#[0-9a-f]{3}$/.test(trimmed)) {
     return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`;
+  }
+  const rgbMatch = trimmed.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*[\d.]+)?\s*\)$/);
+  if (rgbMatch) {
+    const r = Math.max(0, Math.min(255, parseInt(rgbMatch[1], 10)));
+    const g = Math.max(0, Math.min(255, parseInt(rgbMatch[2], 10)));
+    const b = Math.max(0, Math.min(255, parseInt(rgbMatch[3], 10)));
+    const toHex = (n: number) => n.toString(16).padStart(2, '0');
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
   }
   return null;
 }

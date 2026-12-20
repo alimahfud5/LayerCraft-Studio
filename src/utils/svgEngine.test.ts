@@ -176,6 +176,7 @@ test('transform parsing, formatting, and translating nodes', () => {
 test('color normalization, palette collection, and global replacement', () => {
   assert.equal(normalizeHex('#abc'), '#aabbcc');
   assert.equal(normalizeHex('#2A3037'), '#2a3037');
+  assert.equal(normalizeHex('rgb(30, 58, 95)'), '#1e3a5f');
   assert.equal(normalizeHex('none'), null);
 
   const layers = makeSampleLayers();
