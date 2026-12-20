@@ -1,0 +1,6 @@
+{
+  "name": "LayerCraft Studio",
+  "description": "An interactive vector layer editor for inspecting, toggling, reordering, restyling, editing text, and exporting layered SVG artwork.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
